@@ -142,7 +142,7 @@ dc=example-church,dc=de
 | nginx | 80/443 | HTTP/HTTPS |
 | ChurchAdmin (Gunicorn) | Unix Socket | WSGI |
 | Nextcloud | via nginx | PHP-FPM |
-| OpenLDAP | 636 | LDAPS |
+| OpenLDAP | 636 | LDAPS (389 nicht oeffnen; lokal `ldapi:///`; anonym gesperrt, siehe `ldap-security.md`) |
 | Postfix | 25/587 | SMTP/Submission |
 | Dovecot | 993 | IMAPS |
 | Dovecot LMTP | Unix Socket | LMTP |

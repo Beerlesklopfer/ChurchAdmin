@@ -35,6 +35,8 @@ Django 4.2, OpenLDAP, Bootstrap 5, Python 3.13.
 - Nested Users: Kinder unter `cn=Kind,cn=Elternteil,ou=Users,...`
 - Custom Attribute: `familyRole` (head/spouse/child/dependent)
 - Custom Attribute: `accountDisabled` (TRUE/FALSE)
+- Debian: `nis` und `rfc2307bis` schliessen sich aus -> `ldap/switch-nis-to-rfc2307bis.sh`; Schema-Reihenfolge in `docs/ldap-schemas.md` (postModernalPerson zuletzt, Index {6})
+- Anonymer LDAP-Zugriff muss zu sein: `ldap/apply-acl-hardening.sh` (`--check`), Doku `docs/ldap-security.md`; angemeldete lesen alles (Gemeindeliste), nur der Root-DN schreibt
 - `LDAPManager` ist die zentrale Klasse in `main/ldap_manager.py`
 - Binaere Attribute (jpegPhoto) NICHT mit decode_attribute() dekodieren
 

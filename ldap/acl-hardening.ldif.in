@@ -1,0 +1,21 @@
+# LDAP-Zugriffsregeln fuer ChurchAdmin (Vorlage). Platzhalter ersetzt ldap/apply-acl-hardening.sh.
+#   - Anonym: nichts lesbar, kein anonymer Bind (olcDisallows bind_anon), Authentifizierung Pflicht (olcRequires authc)
+#   - Angemeldete (Bind als Mitglied oder Dienstkonto) lesen alle Eintraege: Gemeindeliste und Familienbaum
+#     bleiben vollstaendig; Passwoerter (userPassword) sind nur fuer den Eigentuemer lesbar/aenderbar
+#   - Schreiben/Anlegen/Loeschen: unveraendert, nur der Root-DN (@ROOT_DN@) und der lokale root ueber ldapi
+dn: @DB_DN@
+changetype: modify
+replace: olcAccess
+olcAccess: {0}to * by dn.exact="gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth" manage by * break
+olcAccess: {1}to attrs=userPassword by self write by anonymous auth by * none
+olcAccess: {2}to attrs=loginShell,gecos by dn.exact="@ROOT_DN@" write by self write by users read
+olcAccess: {3}to attrs=shadowLastChange by self write by users read
+olcAccess: {4}to * by users read
+-
+replace: olcRequires
+olcRequires: authc
+
+dn: cn=config
+changetype: modify
+replace: olcDisallows
+olcDisallows: bind_anon

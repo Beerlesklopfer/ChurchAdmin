@@ -106,11 +106,22 @@ Das Script kuemmert sich um alles: Dateien synchronisieren, Datenbank aktualisie
 
 ### LDAP-Schema einmalig erweitern
 
+Auf Debian/Ubuntu zuerst `nis` durch `rfc2307bis` ersetzen (`sudo bash ldap/switch-nis-to-rfc2307bis.sh`), dann die
+Schemas in der dokumentierten Reihenfolge laden und die Erweiterungen anwenden:
+
 ```bash
 sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f ldap/schema_extend_familyRole.ldif
 sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f ldap/schema_extend_familyRole_step2.ldif
 sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f ldap/schema_extend_accountDisabled.ldif
 ```
+
+Vollstaendige Reihenfolge und Fehlerbilder: `docs/ldap-schemas.md`.
+
+### LDAP absichern (wichtig)
+
+Ein Standard-`slapd` gibt Verzeichnisdaten anonym heraus. `sudo bash ldap/apply-acl-hardening.sh` schliesst den
+anonymen Zugriff; angemeldete Mitglieder lesen weiter alles (Gemeindeliste, Familienbaum), Schreibrechte bleiben
+unveraendert. Details: `docs/ldap-security.md`.
 
 ### Einstellungen
 

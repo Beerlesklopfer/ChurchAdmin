@@ -91,14 +91,26 @@ Nach dem ersten Start unter **Django Admin → Anwendungseinstellungen** oder au
 
 ### Schemas installieren
 
+Auf Debian/Ubuntu ist das Schema `nis` vorinstalliert und muss zuerst durch `rfc2307bis` ersetzt werden (sie schliessen
+sich aus, Details und Fehlerbilder: `docs/ldap-schemas.md`). Danach die Schemas in genau dieser Reihenfolge:
+
 ```bash
-sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f ldap/rfc2307bis.ldif
-sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f ldap/postfix.ldif
-sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f ldap/postModernalPerson.ldif
-sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f ldap/nextcloud.ldif
+sudo bash ldap/switch-nis-to-rfc2307bis.sh
+sudo ldapadd    -Y EXTERNAL -H ldapi:/// -f ldap/postfix.ldif
+sudo ldapadd    -Y EXTERNAL -H ldapi:/// -f ldap/nextcloud.ldif
+sudo ldapadd    -Y EXTERNAL -H ldapi:/// -f ldap/postModernalPerson.ldif      # zuletzt: Index {6}
 sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f ldap/schema_extend_familyRole.ldif
 sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f ldap/schema_extend_familyRole_step2.ldif
 sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f ldap/schema_extend_accountDisabled.ldif
+```
+
+### LDAP absichern
+
+Standardmaessig antwortet `slapd` anonym und gibt die Mitgliederliste heraus. Nach dem Einrichten:
+
+```bash
+sudo bash ldap/apply-acl-hardening.sh --check   # anonym offen?
+sudo bash ldap/apply-acl-hardening.sh           # anonymen Zugriff schliessen (siehe docs/ldap-security.md)
 ```
 
 ### LDAP-Basisstruktur
