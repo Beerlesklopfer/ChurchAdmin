@@ -26,6 +26,7 @@ DRY=0; [ "${1:-}" = "--dry-run" ] && DRY=1
 die() { echo "FEHLER: $*" >&2; exit 1; }
 [ "$(id -u)" = 0 ] || die "bitte als root ausfuehren (sudo)."
 [ -f "$SCHEMA_LDIF" ] || die "$SCHEMA_LDIF fehlt."
+[ -f "$HERE/switch-nis-transform.py" ] || die "$HERE/switch-nis-transform.py fehlt."
 command -v slapcat >/dev/null && command -v slapadd >/dev/null || die "slapcat/slapadd fehlen (Paket slapd)."
 command -v python3 >/dev/null || die "python3 fehlt."
 
@@ -49,42 +50,7 @@ echo "Datenbank: $SUFFIX   Sicherung: $I"
 
 # Konfiguration exportieren und umbauen (nur lesen, solange slapd noch laeuft)
 slapcat -n 0 > "$I/config-vor.ldif"
-python3 - "$I/config-vor.ldif" "$SCHEMA_LDIF" "$I/config-neu.ldif" <<'PY'
-import re, sys
-src, bis, dst = sys.argv[1:4]
-def unfold(t):
-    o = []
-    for l in t.split("\n"):
-        if l.startswith(" ") and o: o[-1] += l[1:]
-        else: o.append(l)
-    return o
-def entries(lines):
-    cur, res = [], []
-    for l in lines:
-        if l.strip() == "":
-            if cur: res.append(cur); cur = []
-        elif not l.startswith("#"): cur.append(l)
-    if cur: res.append(cur)
-    return res
-live = entries(unfold(open(src, encoding="utf-8").read()))
-b = entries(unfold(open(bis, encoding="utf-8").read()))
-assert len(b) == 1, "rfc2307bis.ldif muss genau einen Eintrag enthalten"
-out, done = [], False
-for e in live:
-    m = re.match(r"dn: cn=\{(\d+)\}nis,cn=schema,cn=config$", e[0])
-    if m:
-        n = m.group(1)
-        out.append(["dn: cn={%s}rfc2307bis,cn=schema,cn=config" % n, "objectClass: olcSchemaConfig", "cn: {%s}rfc2307bis" % n]
-                   + [l for l in b[0][1:] if not re.match(r"(dn|cn|objectClass):", l)])
-        done = True
-    elif e[0] == "dn: olcDatabase={0}config,cn=config":
-        # in manchen Installationen steht hier eine unzulaessige Altlast, die slapadd ablehnt
-        out.append([l for l in e if not l.startswith("olcTLSCipherSuite:")])
-    else:
-        out.append(e)
-assert done, "kein nis-Eintrag gefunden"
-open(dst, "w", encoding="utf-8").write("\n\n".join("\n".join(e) for e in out) + "\n")
-PY
+python3 "$HERE/switch-nis-transform.py" "$I/config-vor.ldif" "$SCHEMA_LDIF" "$I/config-neu.ldif"
 echo "Neue Konfiguration: $I/config-neu.ldif"
 if [ "$DRY" = 1 ]; then diff <(grep -E '^dn: cn=\{' "$I/config-vor.ldif") <(grep -E '^dn: cn=\{' "$I/config-neu.ldif") || true; exit 0; fi
 

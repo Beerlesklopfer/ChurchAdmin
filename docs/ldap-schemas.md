@@ -17,6 +17,12 @@ Konfiguration durch `rfc2307bis` ersetzen, mit `slapadd` neu einlesen, `slapd` s
 (Eintragsanzahl wird verglichen). Bei einem Fehler stellt es den alten Stand selbst wieder her. Die Sicherung liegt in
 `/root/ldap-schema-switch-<Zeitstempel>/`. Ein zweiter Aufruf tut nichts ("rfc2307bis ist schon geladen").
 
+**TLS-Hinweis:** Steht `olcTLSCipherSuite` in der Konfiguration zweimal (global in `cn=config` und in
+`olcDatabase={0}config`), gilt der Wert aus `{0}config`; slapd liest ihn zuletzt. Ist der globale Wert ein GnuTLS-Text
+(`SECURE256:+SECURE128:...`), startet ein OpenSSL-slapd (Debian) mit ihm nicht (`TLS init def ctx failed ... no cipher
+match`). Das Skript uebernimmt deshalb den **wirksamen** Wert in den globalen Eintrag, damit das Verhalten gleich bleibt
+(`ldap/switch-nis-transform.py`). Pruefen: `openssl ciphers '<Wert>'` muss eine Liste liefern.
+
 ## Installationsreihenfolge
 
 Die Reihenfolge ist wichtig: Die Dateien `schema_extend_*.ldif` sind fest auf `cn={6}postmodernalperson` verdrahtet.
