@@ -1,6 +1,6 @@
 /**
  * Church Administration System - Custom Styles
- * Corporate Identity: Bibelgemeinde Lage
+ * Farben und Komponenten von ChurchAdmin
  *
  * Farbschema:
  * - Primary Gold: #e6c068
@@ -127,6 +127,22 @@ body {
 
         .navbar-church .dropdown-menu .dropdown-item {
             padding-left: 1.75rem;
+        }
+    }
+
+/* ==================== BUTTONS ==================== */
+.btn-church-primary {
+    background-color: var(--church-gold);
+    border-color: var(--church-gold);
+    color: var(--church-navy);
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-church-primary:hover {
+    background-color: #d4ae56;
+    border-color: #d4ae56;
+    color: var(--church-navy);
     transform: translateY(-1px);
     box-shadow: 0 4px 8px rgba(230, 192, 104, 0.3);
 }

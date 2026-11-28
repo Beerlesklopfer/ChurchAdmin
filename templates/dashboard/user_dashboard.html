@@ -69,12 +69,16 @@
                             <i class="bi bi-people me-2"></i>Meine Familie
                         </a>
                         {% endif %}
+                        {% if can_view_members %}
                         <a href="{% url 'family_tree' %}" class="btn btn-outline-primary text-start">
                             <i class="bi bi-diagram-3 me-2"></i>Gemeindeliste
                         </a>
+                        {% endif %}
+                        {% if can_export_members %}
                         <a href="{% url 'member_list_export' %}" class="btn btn-outline-primary text-start">
                             <i class="bi bi-download me-2"></i>Gemeindeliste exportieren
                         </a>
+                        {% endif %}
                         {% if is_admin %}
                         <a href="{% url 'ldap_dashboard' %}" class="btn btn-outline-warning text-start">
                             <i class="bi bi-speedometer2 me-2"></i>Admin-Dashboard
@@ -176,12 +180,16 @@
                     <i class="bi bi-people-fill me-2"></i>Gemeindeliste
                 </h5>
                 <div>
+                    {% if can_view_members %}
                     <a href="{% url 'family_tree' %}" class="btn btn-sm btn-outline-primary me-1">
                         <i class="bi bi-diagram-3 me-1"></i>Familien-Baum
                     </a>
+                    {% endif %}
+                    {% if can_export_members %}
                     <a href="{% url 'member_list_export' %}" class="btn btn-sm" style="background: var(--church-gold); color: var(--church-navy); font-weight: 600;">
                         <i class="bi bi-download me-1"></i>Export
                     </a>
+                    {% endif %}
                 </div>
             </div>
 

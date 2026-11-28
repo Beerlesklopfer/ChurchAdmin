@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: 2026 Jörg Bernau <Joerg@Bernau.family>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# ChurchAdmin-Demo: OpenLDAP + ChurchAdmin mit erfundenen Beispieldaten in einem Container.
+# NUR zum Ausprobieren und fuer Screenshots, nicht fuer den Betrieb (Django-runserver, feste Passwoerter).
+#
+#   podman build -f demo/Containerfile -t churchadmin-demo .
+#   podman run --rm -p 8000:8000 churchadmin-demo
+#   -> http://localhost:8000  (Anmeldung siehe demo/README.md)
+
+FROM docker.io/library/debian:trixie
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN echo "slapd slapd/domain string example-church.de" | debconf-set-selections && \
+    echo "slapd shared/organization string Freie Gemeinde Musterstadt" | debconf-set-selections && \
+    echo "slapd slapd/password1 password demo-admin" | debconf-set-selections && \
+    echo "slapd slapd/password2 password demo-admin" | debconf-set-selections && \
+    apt-get update && \
+    apt-get install -y --no-install-recommends slapd ldap-utils procps python3 python3-venv python3-dev \
+        build-essential libldap-dev libsasl2-dev fonts-dejavu-core && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt /app/requirements.txt
+RUN python3 -m venv /venv && /venv/bin/pip install --no-cache-dir -q -r /app/requirements.txt
+
+# Kein systemd im Container: kleiner Ersatz, damit ldap/switch-nis-to-rfc2307bis.sh unveraendert laeuft
+COPY --chmod=755 demo/systemctl-shim.sh /usr/local/bin/systemctl
+
+# LDAP-Schemas wie in docs/ldap-schemas.md beschrieben
+COPY ldap/ /app/ldap/
+COPY demo/setup-ldap.sh /app/demo/setup-ldap.sh
+RUN bash /app/demo/setup-ldap.sh
+
+ENV LDAP_SERVER_URI=ldap://127.0.0.1 \
+    LDAP_BASE_DN=dc=example-church,dc=de \
+    LDAP_BIND_DN=cn=admin,dc=example-church,dc=de \
+    LDAP_BIND_PASSWORD=demo-admin \
+    CHURCH_DOMAIN=example-church.de \
+    DJANGO_SECRET_KEY=demo-only-not-secret-0123456789-abcdefghijklmnopqrstuvwxyz \
+    ALLOWED_HOSTS=* \
+    CSRF_TRUSTED_ORIGINS=http://localhost:8000,http://127.0.0.1:8000
+
+COPY . /app
+WORKDIR /app
+RUN systemctl start slapd && \
+    /venv/bin/python main/manage.py migrate --noinput -v0 && \
+    /venv/bin/python main/manage.py seed_templates && \
+    /venv/bin/python demo/seed_demo.py && \
+    systemctl stop slapd
+
+EXPOSE 8000
+CMD ["bash", "/app/demo/start.sh"]

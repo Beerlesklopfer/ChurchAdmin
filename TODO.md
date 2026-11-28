@@ -288,8 +288,8 @@ Vollstaendige Verwaltung von LDAP-Gruppen mit Mitglieder-Management, Berechtigun
 - [x] **Android-Anleitung**: E-Mail (IMAP/SMTP), DAVx5 (CalDAV/CardDAV), WiFi-QR-Code
 - [x] **AppSettings autoconfig-Kategorie**: IMAP/SMTP/CalDAV-Server konfigurierbar
 - [x] **Admin-Dashboard**: Umbenannt von "LDAP Administration" zu "Admin-Dashboard"
-- [x] **Erstes WiFi-Netzwerk**: Bibelgemeinde-lage (WPA2/PSK) angelegt
-- [x] **WiFi-Passwort eintragen**: PSK fuer Bibelgemeinde-lage im Admin-Dashboard setzen
+- [x] **Erstes WiFi-Netzwerk**: Gemeinde-WLAN (WPA2/PSK) angelegt
+- [x] **WiFi-Passwort eintragen**: PSK fuer das Gemeinde-WLAN im Admin-Dashboard setzen
 - [x] **Funktionstest**: mobileconfig-Download, Android-Setup, WiFi-Admin testen
 
 ---
