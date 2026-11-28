@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Jörg Bernau <Joerg@Bernau.family>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """
 Mail-Verwaltung: Domains, Uebersicht, Verteiler, Bulk-Konfiguration.
 Schema-Bezug: Postfix-LDAP-Maps (virtual_mailbox_domains, virtual_group_maps).

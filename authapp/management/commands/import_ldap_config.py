@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Jörg Bernau <Joerg@Bernau.family>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 from django.core.management.base import BaseCommand
 from django.conf import settings
 from authapp.models import LDAPConfig

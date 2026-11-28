@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Jörg Bernau <Joerg@Bernau.family>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """
 Management Command: Erstellt/aktualisiert Standard-Mail-Vorlagen.
 Aufruf: python manage.py seed_templates

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Jörg Bernau <Joerg@Bernau.family>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Hilfsprogramm zu switch-nis-to-rfc2307bis.sh: baut aus einer Konfigurations-LDIF (slapcat -n 0) eine neue,
 in der das Schema "nis" durch "rfc2307bis" ersetzt ist.
 

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Jörg Bernau <Joerg@Bernau.family>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 import json
 import logging
 from django.shortcuts import render, redirect

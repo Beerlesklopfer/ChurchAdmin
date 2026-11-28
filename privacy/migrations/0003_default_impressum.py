@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Jörg Bernau <Joerg@Bernau.family>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 from django.db import migrations
 
 IMPRESSUM_HTML = '''<h3>Angaben gemaess &sect; 5 TMG</h3>

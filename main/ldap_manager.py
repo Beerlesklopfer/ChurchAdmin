@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Jörg Bernau <Joerg@Bernau.family>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """
 LDAP Connection Manager für Church Administration System
 Zentrale Klasse für alle LDAP-Operationen mit Error Handling und Logging

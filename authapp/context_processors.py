@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Jörg Bernau <Joerg@Bernau.family>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 def church_settings(request):
     """Stellt globale Gemeinde-Einstellungen fuer alle Templates bereit."""
     from authapp.models import AppSettings
