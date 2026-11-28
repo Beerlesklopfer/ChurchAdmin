@@ -165,6 +165,8 @@ ChurchAdmin/
 
 ## Dokumentation
 
+Projektseite mit der gesamten Dokumentation: **<https://churchadmin.bernau.family>** (gebaut mit Hugo aus diesem README und `docs/`, siehe `site/`)
+
 | Dokument | Beschreibung |
 |----------|-------------|
 | [Architektur](docs/architecture.md) | Gesamtuebersicht: ChurchAdmin + LDAP + Postfix + Nextcloud |

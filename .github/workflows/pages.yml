@@ -1,0 +1,67 @@
+# SPDX-FileCopyrightText: 2026 Jörg Bernau <Joerg@Bernau.family>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Baut die Projektseite (site/, Hugo) aus README.md, demo/README.md und docs/ und
+# veroeffentlicht sie auf GitHub Pages unter https://churchadmin.bernau.family
+name: Projektseite
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "demo/README.md"
+      - "docs/**"
+      - "site/**"
+      - "static/css/**"
+      - "static/vendor/bootstrap/**"
+      - "static/vendor/bootstrap-icons/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  HUGO_VERSION: "0.168.0"
+  MERMAID_VERSION: "11.4.1"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Hugo installieren
+        run: |
+          curl -fsSL -o hugo.deb "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i hugo.deb
+
+      - name: Mermaid lokal bereitstellen (kein CDN)
+        run: |
+          npm pack "mermaid@${MERMAID_VERSION}" --silent
+          tar xzf "mermaid-${MERMAID_VERSION}.tgz" package/dist/mermaid.min.js
+          mkdir -p site/static/js && cp package/dist/mermaid.min.js site/static/js/
+
+      - name: Seite bauen
+        run: hugo --source site --minify
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

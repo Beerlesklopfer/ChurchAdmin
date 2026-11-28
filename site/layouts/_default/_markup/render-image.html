@@ -1,0 +1,12 @@
+{{- /* Bilder: relative Pfade (docs/screenshots/...) seitenunabhaengig machen */ -}}
+{{- $d := .Destination -}}
+{{- $u := urls.Parse $d -}}
+{{- $src := $d -}}
+{{- if not (or $u.Scheme (hasPrefix $d "/")) -}}
+  {{- $fp := .Page.File.Path -}}
+  {{- $dir := "docs" -}}
+  {{- if eq $fp "_index.md" }}{{ $dir = "" }}{{ else if eq $fp "demo.md" }}{{ $dir = "demo" }}{{ end -}}
+  {{- $src = path.Clean (path.Join $dir $u.Path) | relURL -}}
+{{- end -}}
+<img src="{{ $src | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy">
+{{- /* kein Zeilenumbruch */ -}}

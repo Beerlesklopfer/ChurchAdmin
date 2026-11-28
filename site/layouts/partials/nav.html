@@ -1,0 +1,26 @@
+{{- /* SPDX-FileCopyrightText: 2026 Jörg Bernau <Joerg@Bernau.family> */ -}}
+{{- /* SPDX-License-Identifier: AGPL-3.0-or-later */ -}}
+<nav class="navbar navbar-expand-lg navbar-church navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="{{ "/" | relURL }}">
+            <i class="bi bi-church me-2"></i>ChurchAdmin
+        </a>
+        <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav"
+                aria-controls="siteNav" aria-expanded="false" aria-label="Navigation umschalten">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="siteNav">
+            <ul class="navbar-nav ms-auto">
+                {{- $current := . }}
+                {{- range site.Menus.main }}
+                <li class="nav-item">
+                    <a class="nav-link{{ if eq (.URL | relURL) ($current.RelPermalink) }} active{{ end }}" href="{{ .URL | relURL }}">{{ .Name }}</a>
+                </li>
+                {{- end }}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ site.Params.repo }}"><i class="bi bi-github me-1"></i>GitHub</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

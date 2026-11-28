@@ -1,0 +1,6 @@
+{{- /* Pfad der Markdown-Quelle im Repository (README.md, demo/README.md oder docs/<datei>.md) */ -}}
+{{- $p := .File.Path -}}
+{{- if eq $p "_index.md" -}}README.md
+{{- else if eq $p "demo.md" -}}demo/README.md
+{{- else -}}docs/{{ $p }}
+{{- end -}}

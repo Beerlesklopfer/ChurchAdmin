@@ -1,0 +1,23 @@
+{{- /* SPDX-FileCopyrightText: 2026 Jörg Bernau <Joerg@Bernau.family> */ -}}
+{{- /* SPDX-License-Identifier: AGPL-3.0-or-later */ -}}
+<footer class="mt-auto py-4 bg-church-navy text-white">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <p class="mb-0">
+                    <i class="bi bi-church me-2"></i>&copy; {{ now.Year }} Jörg Bernau
+                    <a href="{{ site.Params.repo }}/blob/{{ site.Params.branch }}/LICENSE.md" class="text-white text-decoration-none ms-3">
+                        <i class="bi bi-file-text me-1"></i>AGPL-3.0
+                    </a>
+                </p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <small>
+                    <a href="{{ site.Params.repo }}" class="text-church-gold text-decoration-none">
+                        <i class="bi bi-github me-1"></i>Beerlesklopfer/ChurchAdmin
+                    </a>
+                </small>
+            </div>
+        </div>
+    </div>
+</footer>

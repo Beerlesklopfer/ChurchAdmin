@@ -1,0 +1,33 @@
+{{- /*
+  Links in README.md / demo/README.md / docs/*.md so umschreiben, dass sie auf der Seite funktionieren:
+  - docs/<x>.md bzw. <x>.md (innerhalb docs) -> /<x>/
+  - demo/README.md                            -> /demo/
+  - alle anderen relativen Pfade (LICENSE.md, ldap/..., tests/...) -> Datei auf GitHub
+  Absolute URLs, mailto: und Anker bleiben unveraendert.
+*/ -}}
+{{- $d := .Destination -}}
+{{- $u := urls.Parse $d -}}
+{{- $href := $d -}}
+{{- $external := false -}}
+{{- if or $u.Scheme (hasPrefix $d "#") (hasPrefix $d "/") -}}
+  {{- $external = in (slice "http" "https") $u.Scheme -}}
+{{- else -}}
+  {{- $fp := .Page.File.Path -}}
+  {{- $dir := "docs" -}}
+  {{- if eq $fp "_index.md" }}{{ $dir = "" }}{{ else if eq $fp "demo.md" }}{{ $dir = "demo" }}{{ end -}}
+  {{- $repoPath := path.Clean (path.Join $dir $u.Path) -}}
+  {{- $frag := cond (ne $u.Fragment "") (printf "#%s" $u.Fragment) "" -}}
+  {{- if eq $repoPath "demo/README.md" -}}
+    {{- $href = printf "%s%s" ("demo/" | relURL) $frag -}}
+  {{- else if and (hasPrefix $repoPath "docs/") (strings.HasSuffix $repoPath ".md") (not (strings.Contains (strings.TrimPrefix "docs/" $repoPath) "/")) -}}
+    {{- $href = printf "%s%s" (printf "%s/" (strings.TrimSuffix ".md" (path.Base $repoPath)) | relURL) $frag -}}
+  {{- else if hasPrefix $repoPath "docs/screenshots/" -}}
+    {{- $href = $repoPath | relURL -}}
+  {{- else -}}
+    {{- $mode := cond (strings.HasSuffix $repoPath "/") "tree" "blob" -}}
+    {{- $href = printf "%s/%s/%s/%s%s" site.Params.repo $mode site.Params.branch $repoPath $frag -}}
+    {{- $external = true -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /* kein Zeilenumbruch */ -}}

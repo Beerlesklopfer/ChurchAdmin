@@ -1,0 +1,21 @@
+{{- /* SPDX-FileCopyrightText: 2026 Jörg Bernau <Joerg@Bernau.family> */ -}}
+{{- /* SPDX-License-Identifier: AGPL-3.0-or-later */ -}}
+{{ define "main" }}
+<section class="site-hero text-white">
+    <div class="container text-center py-5">
+        <h1 class="display-5 fw-bold mb-3">ChurchAdmin</h1>
+        <p class="lead mb-4">{{ site.Params.description }}</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <a class="btn btn-church-primary btn-lg" href="{{ "demo/" | relURL }}"><i class="bi bi-play-circle me-2"></i>Demo starten</a>
+            <a class="btn btn-outline-light btn-lg" href="{{ site.Params.repo }}"><i class="bi bi-github me-2"></i>Quellcode</a>
+        </div>
+    </div>
+</section>
+<div class="container py-4">
+    <article class="card doc-card">
+        <div class="card-body doc-body readme">
+            {{ .Content }}
+        </div>
+    </article>
+</div>
+{{ end }}
