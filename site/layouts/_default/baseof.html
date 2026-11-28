@@ -1,0 +1,35 @@
+{{- /* SPDX-FileCopyrightText: 2026 Jörg Bernau <Joerg@Bernau.family> */ -}}
+{{- /* SPDX-License-Identifier: AGPL-3.0-or-later */ -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {{- $h1 := index (findRE `<h1[^>]*>(?s:.*?)</h1>` .Content 1) 0 | default "" | plainify | htmlUnescape | strings.TrimSpace }}
+    {{- $title := .Title | default $h1 }}
+    <title>{{ if and $title (not .IsHome) }}{{ $title }} – {{ end }}{{ site.Title }}</title>
+    <meta name="description" content="{{ site.Params.description }}">
+    <link rel="icon" type="image/x-icon" href="{{ "favicon/favicon.ico" | relURL }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon/favicon-32.png" | relURL }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ "favicon/apple-touch-icon.png" | relURL }}">
+    {{- /* Dieselben Stylesheets wie die App (templates/base.html) */}}
+    <link rel="stylesheet" href="{{ "vendor/bootstrap/css/bootstrap.min.css" | relURL }}">
+    <link rel="stylesheet" href="{{ "vendor/bootstrap-icons/font/bootstrap-icons.css" | relURL }}">
+    <link rel="stylesheet" href="{{ "css/church_admin.css" | relURL }}">
+    <link rel="stylesheet" href="{{ "css-site/site.css" | relURL }}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    {{ partial "nav.html" . }}
+    <main class="flex-grow-1">
+        {{ block "main" . }}{{ end }}
+    </main>
+    {{ partial "footer.html" . }}
+    <script src="{{ "vendor/bootstrap/js/bootstrap.bundle.min.js" | relURL }}"></script>
+    {{- if .Store.Get "hasMermaid" }}
+    <script src="{{ "js/mermaid.min.js" | relURL }}"></script>
+    <script>mermaid.initialize({ startOnLoad: true, theme: "base", themeVariables: {
+        primaryColor: "#f7f3e8", primaryBorderColor: "#e6c068", primaryTextColor: "#1c2647",
+        lineColor: "#1c2647", fontFamily: getComputedStyle(document.body).fontFamily } });</script>
+    {{- end }}
+</body>
+</html>

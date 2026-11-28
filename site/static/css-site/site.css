@@ -1,0 +1,39 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jörg Bernau <Joerg@Bernau.family>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ *
+ * Nur was die Projektseite zusaetzlich braucht. Farben, Buttons, Navbar und Footer kommen
+ * unveraendert aus static/css/church_admin.css der App.
+ */
+body { background-color: var(--church-beige); }
+
+.site-hero {
+    background: linear-gradient(135deg, var(--church-navy) 0%, #2a3a5f 100%);
+}
+.site-hero .lead { color: rgba(255, 255, 255, 0.85); max-width: 46rem; margin-inline: auto; }
+
+.doc-card { border: none; border-radius: 12px; box-shadow: 0 2px 10px rgba(28, 38, 71, 0.08); }
+.doc-body { padding: 2rem; max-width: 60rem; }
+@media (max-width: 575.98px) { .doc-body { padding: 1.25rem; } }
+
+.doc-body h1, .doc-body h2, .doc-body h3 { color: var(--church-navy); }
+.doc-body h1 { font-weight: 700; margin-bottom: 1.25rem; }
+.doc-body h2 { margin-top: 2.25rem; padding-bottom: 0.35rem; border-bottom: 2px solid var(--church-gold); }
+.doc-body h3 { margin-top: 1.75rem; }
+.doc-body a { color: var(--church-navy); text-decoration-color: var(--church-gold); text-underline-offset: 3px; }
+.doc-body a:hover { color: #2a3a5f; }
+
+.doc-body table { width: 100%; margin: 1rem 0 1.5rem; border-collapse: collapse; font-size: 0.95rem; display: block; overflow-x: auto; }
+.doc-body th { background: var(--church-navy); color: #fff; font-weight: 600; }
+.doc-body th, .doc-body td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e9e4d6; vertical-align: top; }
+
+.doc-body code { color: var(--church-navy); background: #f3efe3; padding: 0.1rem 0.35rem; border-radius: 4px; }
+.doc-body pre { padding: 1rem; border-radius: 8px; border: 1px solid #e9e4d6; overflow-x: auto; }
+.doc-body pre code { background: none; padding: 0; }
+.doc-body pre.mermaid { background: #fff; text-align: center; font-family: var(--bs-body-font-family); white-space: pre; }
+
+.doc-body img { max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(28, 38, 71, 0.12); }
+.doc-body blockquote { border-left: 4px solid var(--church-gold); padding-left: 1rem; color: #555; }
+
+/* README: Titel und Badges stehen schon im Hero */
+.readme > h1:first-child, .readme > h1:first-child + p { display: none; }

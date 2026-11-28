@@ -1,0 +1,94 @@
+# SPDX-FileCopyrightText: 2026 Jörg Bernau <Joerg@Bernau.family>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Projektseite https://churchadmin.bernau.family
+# Einzige Quelle sind README.md, demo/README.md und docs/*.md (dieselben Dateien taugen fuer das GitHub-Wiki).
+# CSS und Bootstrap kommen per Mount aus static/ der App, damit die Seite exakt wie ChurchAdmin aussieht.
+#
+#   hugo server --source site        # lokal ansehen
+#   hugo --source site --minify      # bauen nach site/public
+
+baseURL = "https://churchadmin.bernau.family/"
+locale = "de"
+defaultContentLanguage = "de"
+title = "ChurchAdmin"
+disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+enableRobotsTXT = true
+
+[params]
+  description = "Webbasierte Gemeindeverwaltung mit OpenLDAP: Mitglieder, Familien, Gruppen, E-Mail, DSGVO."
+  repo = "https://github.com/Beerlesklopfer/ChurchAdmin"
+  branch = "main"
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[markup.highlight]
+  noClasses = true
+  style = "github"
+
+[[menu.main]]
+  name = "Start"
+  url = "/"
+  weight = 1
+[[menu.main]]
+  name = "Demo"
+  url = "/demo/"
+  weight = 2
+[[menu.main]]
+  name = "Architektur"
+  url = "/architecture/"
+  weight = 3
+[[menu.main]]
+  name = "Konfiguration"
+  url = "/configuration/"
+  weight = 4
+[[menu.main]]
+  name = "LDAP-Schemas"
+  url = "/ldap-schemas/"
+  weight = 5
+[[menu.main]]
+  name = "LDAP-Sicherheit"
+  url = "/ldap-security/"
+  weight = 6
+[[menu.main]]
+  name = "Postfix"
+  url = "/postfix/"
+  weight = 7
+[[menu.main]]
+  name = "Nextcloud"
+  url = "/nextcloud/"
+  weight = 8
+
+[module]
+  [[module.mounts]]
+    source = "../README.md"
+    target = "content/_index.md"
+  [[module.mounts]]
+    source = "../demo/README.md"
+    target = "content/demo.md"
+  [[module.mounts]]
+    source = "../docs"
+    target = "content"
+    files = ["! screenshots/**"]
+  [[module.mounts]]
+    source = "../docs/screenshots"
+    target = "static/docs/screenshots"
+  [[module.mounts]]
+    source = "../static/css"
+    target = "static/css"
+  [[module.mounts]]
+    source = "../static/vendor/bootstrap"
+    target = "static/vendor/bootstrap"
+  [[module.mounts]]
+    source = "../static/vendor/bootstrap-icons"
+    target = "static/vendor/bootstrap-icons"
+  [[module.mounts]]
+    source = "../static/favicon"
+    target = "static/favicon"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"

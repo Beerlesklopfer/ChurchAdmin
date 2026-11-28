@@ -1,0 +1,15 @@
+{{- /* SPDX-FileCopyrightText: 2026 Jörg Bernau <Joerg@Bernau.family> */ -}}
+{{- /* SPDX-License-Identifier: AGPL-3.0-or-later */ -}}
+{{ define "main" }}
+<div class="container py-4">
+    <article class="card doc-card">
+        <div class="card-body doc-body">
+            {{ .Content }}
+        </div>
+    </article>
+    <p class="text-muted small mt-3 mb-0">
+        <i class="bi bi-pencil me-1"></i>Diese Seite bearbeiten:
+        <a href="{{ partial "source-url.html" . }}">{{ partial "source-path.html" . }}</a>
+    </p>
+</div>
+{{ end }}
