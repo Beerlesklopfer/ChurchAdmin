@@ -180,11 +180,11 @@ class LDAPManager:
             str: Vollständiger DN
 
         Beispiele:
-            build_dn("Jakob.Derzapf")
-            -> "cn=Jakob.Derzapf,ou=Users,dc=bibelgemeinde-lage,dc=de"
+            build_dn("Max.Mustermann")
+            -> "cn=Max.Mustermann,ou=Users,dc=example-church,dc=de"
 
-            build_dn("Levi.Derzapf", "cn=Jakob.Derzapf,ou=Users,dc=bibelgemeinde-lage,dc=de")
-            -> "cn=Levi.Derzapf,cn=Jakob.Derzapf,ou=Users,dc=bibelgemeinde-lage,dc=de"
+            build_dn("Mia.Mustermann", "cn=Max.Mustermann,ou=Users,dc=example-church,dc=de")
+            -> "cn=Mia.Mustermann,cn=Max.Mustermann,ou=Users,dc=example-church,dc=de"
         """
         if parent_dn:
             # Verschachtelter Eintrag
@@ -515,6 +515,11 @@ class LDAPManager:
             # Erstelle Modlist
             mod_attrs = []
             for key, value in attributes.items():
+                # Leerer Wert (None, '', []) = Attribut entfernen
+                if value is None or value == '' or value == [] or value == b'':
+                    if key in old_attrs:
+                        mod_attrs.append((ldap.MOD_DELETE, key, None))
+                    continue
                 encoded_value = self.encode_attribute(value)
                 if key in old_attrs:
                     # Ersetze bestehendes Attribut

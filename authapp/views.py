@@ -2511,25 +2511,30 @@ def user_edit(request, cn):
                     'displayName': f"{request.POST.get('givenName')} {request.POST.get('sn')}",
                 }
 
-                # Private E-Mail (mailRoutingAddress) - editierbar
-                private_mail = request.POST.get('mailRoutingAddress', '')
-                if private_mail:
-                    new_attributes['mailRoutingAddress'] = private_mail
+                # Leere Felder bedeuten "loeschen": Ein Feld, das im Formular steht und leer
+                # abgeschickt wird, wird als None/[] uebergeben; update_user() entfernt das Attribut.
+
+                # Private E-Mail (mailRoutingAddress) - editierbar. Das Feld zeigt nur die erste
+                # Routing-Adresse, deshalb wird nur diese ersetzt bzw. entfernt.
+                if 'mailRoutingAddress' in request.POST:
+                    private_mail = request.POST.get('mailRoutingAddress', '').strip()
+                    other_routing = _decode_attr_list(attributes, 'mailRoutingAddress')[1:]
+                    new_attributes['mailRoutingAddress'] = ([private_mail] if private_mail else []) + other_routing
 
                 # Admin-Mail-Attribute (nur mit manage_mail Berechtigung)
                 if has_permission(request.user, 'manage_mail') or request.user.is_superuser:
                     # Multi-value Felder: Zeilenweise getrennt
-                    mail_values = request.POST.get('mail_list', '').strip()
-                    if mail_values:
-                        new_attributes['mail'] = [v.strip() for v in mail_values.splitlines() if v.strip()]
-
-                    routing_values = request.POST.get('mailRoutingAddress_list', '').strip()
-                    if routing_values:
-                        new_attributes['mailRoutingAddress'] = [v.strip() for v in routing_values.splitlines() if v.strip()]
-
-                    alias_values = request.POST.get('mailAliasAddress_list', '').strip()
-                    if alias_values:
-                        new_attributes['mailAliasAddress'] = [v.strip() for v in alias_values.splitlines() if v.strip()]
+                    for field, attr in (('mail_list', 'mail'),
+                                        ('mailRoutingAddress_list', 'mailRoutingAddress'),
+                                        ('mailAliasAddress_list', 'mailAliasAddress')):
+                        if field not in request.POST:
+                            continue
+                        values = [v.strip() for v in request.POST[field].splitlines() if v.strip()]
+                        # Die Routing-Liste steht zusaetzlich zum Feld "Private E-Mail" im Formular.
+                        # Unveraendert darf sie dessen Aenderung (z.B. Loeschen) nicht zuruecknehmen.
+                        if attr == 'mailRoutingAddress' and values == _decode_attr_list(attributes, attr):
+                            continue
+                        new_attributes[attr] = values
 
                     # Mail-Flags nur setzen wenn User mailExtension hat
                     user_oc = attributes.get('objectClass', [])
@@ -2542,22 +2547,10 @@ def user_edit(request, cn):
                         if mail_quota:
                             new_attributes['mailQuota'] = mail_quota
 
-                # Optional: Weitere Felder
-                title = request.POST.get('title', '')
-                if title:
-                    new_attributes['title'] = title
-
-                telephone = request.POST.get('telephoneNumber', '')
-                if telephone:
-                    new_attributes['telephoneNumber'] = telephone
-
-                mobile = request.POST.get('mobile', '')
-                if mobile:
-                    new_attributes['mobile'] = mobile
-
-                postal_address = request.POST.get('postalAddress', '')
-                if postal_address:
-                    new_attributes['postalAddress'] = postal_address
+                # Optional: Weitere Felder (leer abgeschickt = loeschen)
+                for attr in ('title', 'telephoneNumber', 'mobile', 'postalAddress'):
+                    if attr in request.POST:
+                        new_attributes[attr] = request.POST.get(attr, '').strip() or None
 
                 birth_date = request.POST.get('birthDate', '')
                 if birth_date:

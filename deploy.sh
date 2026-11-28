@@ -6,7 +6,8 @@
 set -euo pipefail
 
 # === Konfiguration ===
-SRC_DIR="/home/jbernau/ChruchAdmin"
+# Quellverzeichnis: das Verzeichnis dieses Skripts (ueberschreibbar mit SRC_DIR=...)
+SRC_DIR="${SRC_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
 DEPLOY_DIR="/usr/share/python/ChruchAdmin"
 VENV_DIR="${DEPLOY_DIR}/.venv"
 STATIC_DIR="/usr/share/churchadmin/static"
@@ -123,36 +124,45 @@ for key, (val, cat, desc) in defaults.items():
         print(f'  {key} angelegt')
 "
 
-log "Setze Autoconfig-Einstellungen (bestehende werden aktualisiert) ..."
+log "Setze Autoconfig-Einstellungen aus .env (CHURCH_DOMAIN, WIFI_SSID) ..."
 sudo -u www-data ${MANAGE} shell -c "
+import os
+from django.conf import settings
 from authapp.models import AppSettings
-autoconfig = {
-    'autoconfig_imap_host': ('imap.bibelgemeinde-lage.de', 'autoconfig', 'IMAP Server Hostname'),
-    'autoconfig_imap_port': ('993', 'autoconfig', 'IMAP Server Port'),
-    'autoconfig_smtp_host': ('smtp.bibelgemeinde-lage.de', 'autoconfig', 'SMTP Server Hostname'),
-    'autoconfig_smtp_port': ('465', 'autoconfig', 'SMTP Server Port'),
-    'autoconfig_caldav_url': ('https://cloud.bibelgemeinde-lage.de/', 'autoconfig', 'CalDAV/CardDAV Server URL (Nextcloud)'),
-}
-for key, (val, cat, desc) in autoconfig.items():
-    obj, created = AppSettings.objects.update_or_create(
-        key=key,
-        defaults={'value': val, 'category': cat, 'description': desc}
-    )
-    status = 'angelegt' if created else 'aktualisiert'
-    print(f'  {key} {status}')
+# Werte kommen aus der .env (CHURCH_DOMAIN), nie aus dem Code. Ohne CHURCH_DOMAIN bleibt alles, wie es ist.
+domain = os.environ.get('CHURCH_DOMAIN', '').strip()
+if domain:
+    autoconfig = {
+        'autoconfig_imap_host': (f'imap.{domain}', 'autoconfig', 'IMAP Server Hostname'),
+        'autoconfig_imap_port': ('993', 'autoconfig', 'IMAP Server Port'),
+        'autoconfig_smtp_host': (f'smtp.{domain}', 'autoconfig', 'SMTP Server Hostname'),
+        'autoconfig_smtp_port': ('465', 'autoconfig', 'SMTP Server Port'),
+        'autoconfig_caldav_url': (f'https://cloud.{domain}/', 'autoconfig', 'CalDAV/CardDAV Server URL (Nextcloud)'),
+    }
+    for key, (val, cat, desc) in autoconfig.items():
+        obj, created = AppSettings.objects.update_or_create(
+            key=key,
+            defaults={'value': val, 'category': cat, 'description': desc}
+        )
+        status = 'angelegt' if created else 'aktualisiert'
+        print(f'  {key} {status}')
+else:
+    print('  CHURCH_DOMAIN nicht gesetzt: Autoconfig-Einstellungen unveraendert')
 
 from authapp.models import WiFiNetwork
-obj, created = WiFiNetwork.objects.get_or_create(
-    ssid='Bibelgemeinde-lage',
-    defaults={
-        'name': 'Gemeinde-WLAN',
-        'encryption_type': 'WPA2',
-        'is_active': True,
-        'sort_order': 0,
-    }
-)
-if created:
-    print('  WiFi-Netzwerk Bibelgemeinde-lage angelegt')
+ssid = os.environ.get('WIFI_SSID', '').strip()
+if ssid:
+    obj, created = WiFiNetwork.objects.get_or_create(
+        ssid=ssid,
+        defaults={
+            'name': 'Gemeinde-WLAN',
+            'encryption_type': 'WPA2',
+            'is_active': True,
+            'sort_order': 0,
+        }
+    )
+    if created:
+        print(f'  WiFi-Netzwerk {ssid} angelegt')
 
 from authapp.models import RegistrationResponseTemplate
 reg_templates = [

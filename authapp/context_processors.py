@@ -26,10 +26,12 @@ def user_permissions(request):
     can_manage = admin or has_permission(request.user, 'edit_members')
     can_send_massmail = admin or has_permission(request.user, 'send_massmail')
     can_export = admin or has_permission(request.user, 'export_members')
+    can_view = admin or has_permission(request.user, 'view_members')
     return {
         'is_ldap_admin': admin,
         'can_manage_ldap': can_manage,
         'can_send_massmail': can_send_massmail,
         'can_export_members': can_export,
+        'can_view_members': can_view,
         'show_tools_menu': can_send_massmail or can_export,
     }

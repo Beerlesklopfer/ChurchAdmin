@@ -83,8 +83,8 @@ Nach der Anmeldung unter `wir.example-church.de` koennen Sie:
 ### Installation
 
 ```bash
-git clone https://github.com/Beerlesklopfer/ChruchAdmin.git
-cd ChruchAdmin
+git clone https://github.com/Beerlesklopfer/ChurchAdmin.git
+cd ChurchAdmin
 
 python3 -m venv .venv
 source .venv/bin/activate
@@ -149,7 +149,7 @@ Alle Einstellungen sind im Admin-Bereich unter **Anwendungseinstellungen** aende
 ### Projektstruktur
 
 ```
-ChruchAdmin/
+ChurchAdmin/
 ├── main/          — Projekt-Konfiguration und LDAP-Anbindung
 ├── authapp/       — Benutzerverwaltung, Login, Berechtigungen
 ├── mailing/       — Rundschreiben und E-Mail-Vorlagen
@@ -174,9 +174,33 @@ ChruchAdmin/
 | [LDAP-Schemas](docs/ldap-schemas.md) | Alle Schemas mit Installationsanleitung |
 | [Troubleshooting](tests/TROUBLESHOOTING.md) | Fehlerbehebung und nuetzliche Befehle |
 
+## Demo ausprobieren
+
+```bash
+podman run --rm -p 8000:8000 ghcr.io/beerlesklopfer/churchadmin-demo:latest
+```
+
+Dann <http://localhost:8000> öffnen. Alle Konten haben das Passwort `demo`:
+
+| Rolle | Login |
+|-------|-------|
+| Admin | `daniel.wagner` |
+| Pastorin | `miriam.sommer` |
+| Mitglied | `elisabeth.krueger` |
+| Kind | `lea.sommer` |
+
+Die Gemeinde ist frei erfunden. Details, weitere Konten und Selbstbauen: [demo/README.md](demo/README.md)
+
 ## Screenshots
 
-*Screenshots folgen*
+Aus der Demo, angemeldet als Pastorin (Mitgliederbereich: als Mitglied).
+
+| | |
+|---|---|
+| ![Anmeldung](docs/screenshots/01-anmeldung.png) **Anmeldung** | ![Dashboard](docs/screenshots/03-dashboard.png) **Dashboard** |
+| ![Benutzerverwaltung](docs/screenshots/04-benutzer.png) **Benutzerverwaltung** | ![Familien-Baum](docs/screenshots/05-familien.png) **Familien-Baum** |
+| ![Gruppen](docs/screenshots/06-gruppen.png) **Gruppen** | ![Berechtigungs-Matrix](docs/screenshots/07-berechtigungen.png) **Berechtigungs-Matrix** |
+| ![Startseite](docs/screenshots/02-startseite.png) **Startseite** | ![Mitgliederbereich](docs/screenshots/08-mitgliederbereich.png) **Mitgliederbereich mit Gemeindeliste** |
 
 ## Lizenz
 
@@ -186,6 +210,6 @@ Copyright (C) 2026 Jörg Bernau
 
 ## Autor
 
-Der Autor — [admin@example.de](mailto:admin@example.de)
+Jörg Bernau — [Joerg@Bernau.family](mailto:Joerg@Bernau.family)
 
 Entwickelt mit Unterstuetzung von [Claude Code](https://claude.ai/claude-code) (Anthropic).

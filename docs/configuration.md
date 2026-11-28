@@ -37,7 +37,8 @@ cp .env.example .env
 | `LDAP_BASE_DN` | LDAP Base Distinguished Name | `dc=meine-gemeinde,dc=de` |
 | `LDAP_BIND_DN` | LDAP Admin-DN | `cn=admin,dc=meine-gemeinde,dc=de` |
 | `LDAP_BIND_PASSWORD` | LDAP Admin-Passwort | *(geheim)* |
-| `CHURCH_DOMAIN` | E-Mail-Domain der Gemeinde | `meine-gemeinde.de` |
+| `CHURCH_DOMAIN` | E-Mail-Domain der Gemeinde; `deploy.sh` setzt daraus `imap.`/`smtp.`/`cloud.`-Hosts fuer die Geraete-Konfiguration | `meine-gemeinde.de` |
+| `WIFI_SSID` | optional: Gemeinde-WLAN, das `deploy.sh` anlegt (Passwort danach im Admin-Dashboard setzen) | `Gemeinde-WLAN` |
 | `EMAIL_HOST` | SMTP-Server (meist localhost/Postfix) | `meine-gemeinde.de` |
 | `EMAIL_PORT` | SMTP-Port | `25` |
 | `DEFAULT_FROM_EMAIL` | Absender fuer System-Mails | `webmaster@meine-gemeinde.de` |
@@ -57,6 +58,7 @@ LDAP_BIND_DN=cn=admin,dc=meine-gemeinde,dc=de
 LDAP_BIND_PASSWORD=mein-sicheres-passwort
 
 CHURCH_DOMAIN=meine-gemeinde.de
+WIFI_SSID=Gemeinde-WLAN
 EMAIL_HOST=meine-gemeinde.de
 EMAIL_PORT=25
 DEFAULT_FROM_EMAIL=webmaster@meine-gemeinde.de
