@@ -7,7 +7,17 @@
 Dieselben Dateien sind auch die Quelle der Projektseite (site/). Das Wiki wird nie von Hand
 bearbeitet, sondern bei jedem Push auf main neu erzeugt (.github/workflows/wiki.yml).
 
-Aufruf: scripts/build_wiki.py <zielverzeichnis>   (z.B. ein Klon von ChurchAdmin.wiki.git)
+Das Wiki-Repository ist als Git-Submodule unter wiki/ eingebunden (Ausgabe, nicht Quelle):
+
+    git submodule update --init --remote wiki     # Wiki holen
+    scripts/build_wiki.py                         # Seiten nach wiki/ erzeugen
+    cd wiki && git commit -am "..." && git push   # Wiki veroeffentlichen
+    cd .. && git add wiki                         # Stand im Haupt-Repo festhalten
+
+Der Workflow macht das bei jedem Push auf main automatisch (ohne den Stand im Haupt-Repo
+nachzuziehen; dafuer genuegt "git submodule update --remote wiki").
+
+Aufruf: scripts/build_wiki.py [zielverzeichnis]   (Standard: wiki/)
 
 Umsetzung:
 - README.md -> Home.md, demo/README.md -> Demo.md, docs/<x>.md -> <Titel>.md (Titel aus PAGES)
@@ -74,9 +84,9 @@ def convert(text, source):
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) > 2:
         sys.exit(__doc__)
-    dest = Path(sys.argv[1])
+    dest = Path(sys.argv[1]) if len(sys.argv) == 2 else ROOT / "wiki"
     dest.mkdir(parents=True, exist_ok=True)
 
     for source, name in PAGES.items():

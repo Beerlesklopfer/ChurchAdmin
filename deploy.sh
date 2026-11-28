@@ -47,6 +47,7 @@ sudo rsync -a --delete \
     --exclude='db.sqlite3' \
     --exclude='db.sqlite3.backup_*' \
     --exclude='media/' \
+    --exclude='wiki/' \
     "${SRC_DIR}/" "${DEPLOY_DIR}/"
 
 # === 2. Venv erstellen falls nötig ===
