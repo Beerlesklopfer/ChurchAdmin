@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Jörg Bernau <Joerg@Bernau.family>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 from django.db import migrations
 
 TEMPLATE_HTML = '''<div style="max-width: 600px; margin: 0 auto; font-family: Arial, sans-serif; color: #333;">

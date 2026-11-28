@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Jörg Bernau <Joerg@Bernau.family>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """
 Geraete-Konfiguration: Apple mobileconfig + Android Setup
 Generiert personalisierte Konfigurations-Profile fuer E-Mail, CalDAV, CardDAV und WiFi.
