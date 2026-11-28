@@ -180,7 +180,9 @@ ChruchAdmin/
 
 ## Lizenz
 
-AGPL-3.0 — Der Quellcode ist frei verfuegbar. Wenn Sie ChurchAdmin weiterentwickeln und oeffentlich betreiben, muessen die Aenderungen ebenfalls veroeffentlicht werden.
+Copyright (C) 2026 Jörg Bernau
+
+[AGPL-3.0](LICENSE.md) — Der Quellcode ist frei verfuegbar. Wenn Sie ChurchAdmin weiterentwickeln und oeffentlich betreiben, muessen die Aenderungen ebenfalls veroeffentlicht werden.
 
 ## Autor
 
