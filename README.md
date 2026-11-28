@@ -166,6 +166,7 @@ ChurchAdmin/
 ## Dokumentation
 
 Projektseite mit der gesamten Dokumentation: **<https://churchadmin.bernau.family>** (gebaut mit Hugo aus diesem README und `docs/`, siehe `site/`)
+Dieselben Inhalte stehen im [Wiki](https://github.com/Beerlesklopfer/ChurchAdmin/wiki) (automatisch erzeugt mit `scripts/build_wiki.py`). Änderungen bitte immer hier im Repository, nicht im Wiki.
 
 | Dokument | Beschreibung |
 |----------|-------------|
