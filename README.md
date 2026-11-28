@@ -9,76 +9,76 @@
 
 ## Was ist ChurchAdmin?
 
-ChurchAdmin ist eine Webanwendung fuer Gemeinden, die ihre Mitglieder, Familien, Gruppen und Kommunikation an einem Ort verwalten moechten — einfach, sicher und datenschutzkonform.
+ChurchAdmin ist eine Webanwendung für Gemeinden, die ihre Mitglieder, Familien, Gruppen und Kommunikation an einem Ort verwalten möchten — einfach, sicher und datenschutzkonform.
 
-**Fuer wen ist es gedacht?**
-- Pastoren und Gemeindeleitung, die den Ueberblick behalten wollen
+**Für wen ist es gedacht?**
+- Pastoren und Gemeindeleitung, die den Überblick behalten wollen
 - Sekretariat und Mitarbeiter, die Mitgliederdaten pflegen
-- Gemeindemitglieder, die ihre eigenen Daten verwalten moechten
+- Gemeindemitglieder, die ihre eigenen Daten verwalten möchten
 
 ## Was kann es?
 
 ### Mitglieder & Familien
-- Mitglieder mit Kontaktdaten, Foto und Gruppenzugehoerigkeit verwalten
+- Mitglieder mit Kontaktdaten, Foto und Gruppenzugehörigkeit verwalten
 - Familien als Einheit sehen: Oberhaupt, Ehepartner, Kinder
-- Neue Mitglieder koennen sich selbst registrieren (mit Genehmigung durch die Leitung)
+- Neue Mitglieder können sich selbst registrieren (mit Genehmigung durch die Leitung)
 - Jedes Mitglied hat ein eigenes Profil und kann seine Daten selbst pflegen
 
 ### Gemeindeliste
-- Uebersichtliche Liste aller Familien und Mitglieder
-- Als PDF exportierbar — praktisch fuer Hauskreise oder Gebetslisten
+- Übersichtliche Liste aller Familien und Mitglieder
+- Als PDF exportierbar — praktisch für Hauskreise oder Gebetslisten
 - Jedes Mitglied entscheidet selbst, ob es in der Liste erscheint (Datenschutz)
 
 ### Rundschreiben & E-Mail
-- Gemeindebriefe und Ankuendigungen direkt aus der Anwendung versenden
+- Gemeindebriefe und Ankündigungen direkt aus der Anwendung versenden
 - Vorlagen in Du- und Sie-Form, personalisiert mit Namen
-- Empfaenger nach Gruppen, Status oder manuell waehlbar
-- Jede E-Mail enthaelt einen Abmelde-Link (DSGVO-konform)
+- Empfänger nach Gruppen, Status oder manuell wählbar
+- Jede E-Mail enthält einen Abmelde-Link (DSGVO-konform)
 
 ### Berechtigungen
-- Wer darf was? Uebersichtliche Matrix fuer alle Gruppen
-- Rollen wie Pastor, Aeltester, Diakon, Sekretariat
+- Wer darf was? Übersichtliche Matrix für alle Gruppen
+- Rollen wie Pastor, Ältester, Diakon, Sekretariat
 - Feingranular: Wer darf Mitglieder sehen, bearbeiten, E-Mails versenden?
 
 ### Datenschutz (DSGVO)
-- Impressum und Datenschutzerklaerung — editierbar, ohne Programmierkenntnisse
+- Impressum und Datenschutzerklärung — editierbar, ohne Programmierkenntnisse
 - Jedes Mitglied kann seine gespeicherten Daten einsehen und exportieren
 - Einwilligungen verwalten: E-Mail-Empfang, Sichtbarkeit in der Gemeindeliste
-- Familienoberhaupter verwalten den Datenschutz fuer ihre Kinder
-- Ab 16 Jahren koennen Jugendliche ihre Einstellungen selbst verwalten
-- Recht auf Vergessenwerden: Loeschantrag mit einem Klick
+- Familienoberhaupter verwalten den Datenschutz für ihre Kinder
+- Ab 16 Jahren können Jugendliche ihre Einstellungen selbst verwalten
+- Recht auf Vergessenwerden: Löschantrag mit einem Klick
 
 ### Tickets & Fehlerberichte
-- Probleme melden, Wuensche aeussern, Aufgaben verteilen
+- Probleme melden, Wünsche äußern, Aufgaben verteilen
 - Jedes Gemeindemitglied kann Tickets erstellen
-- Uebersichtlich mit Status, Prioritaet und Kommentaren
+- Übersichtlich mit Status, Priorität und Kommentaren
 
 ### Sicherheit
-- Passwort-Zuruecksetzung per E-Mail (an die private Adresse)
+- Passwort-Zurücksetzung per E-Mail (an die private Adresse)
 - Deaktivierte Accounts werden beim Login blockiert
-- Bei verdaechtigen Login-Versuchen wird die Leitung benachrichtigt
+- Bei verdächtigen Login-Versuchen wird die Leitung benachrichtigt
 - Automatische Datensicherung (LDAP-Backup mit Schema)
 
-## Fuer Gemeindemitglieder
+## Für Gemeindemitglieder
 
-Nach der Anmeldung unter `wir.example-church.de` koennen Sie:
+Nach der Anmeldung unter `wir.example-church.de` können Sie:
 
 1. **Ihr Profil bearbeiten** — Telefon, Adresse, Foto, Passwort
-2. **Ihre Familie sehen** — Familienoberhaupter koennen Daten der Kinder pflegen
+2. **Ihre Familie sehen** — Familienoberhaupter können Daten der Kinder pflegen
 3. **Die Gemeindeliste einsehen** — und als PDF herunterladen
-4. **Datenschutz verwalten** — unter "Meine Daten (DSGVO)" im Menue
+4. **Datenschutz verwalten** — unter "Meine Daten (DSGVO)" im Menü
 5. **Probleme melden** — unter "Tools → Tickets & Bugs"
 
 ---
 
-## Fuer Administratoren
+## Für Administratoren
 
 ### Voraussetzungen
 
 - Linux-Server mit Python 3.11+
 - OpenLDAP (slapd) als Benutzerverwaltung
 - nginx als Webserver
-- Postfix fuer E-Mail-Versand
+- Postfix für E-Mail-Versand
 
 ### Installation
 
@@ -102,7 +102,7 @@ python main/manage.py runserver
 sudo bash deploy.sh
 ```
 
-Das Script kuemmert sich um alles: Dateien synchronisieren, Datenbank aktualisieren, E-Mail-Vorlagen einrichten, Dienst neu starten.
+Das Script kümmert sich um alles: Dateien synchronisieren, Datenbank aktualisieren, E-Mail-Vorlagen einrichten, Dienst neu starten.
 
 ### LDAP-Schema einmalig erweitern
 
@@ -115,23 +115,23 @@ sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f ldap/schema_extend_familyRole_step2.
 sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f ldap/schema_extend_accountDisabled.ldif
 ```
 
-Vollstaendige Reihenfolge und Fehlerbilder: `docs/ldap-schemas.md`.
+Vollständige Reihenfolge und Fehlerbilder: `docs/ldap-schemas.md`.
 
 ### LDAP absichern (wichtig)
 
-Ein Standard-`slapd` gibt Verzeichnisdaten anonym heraus. `sudo bash ldap/apply-acl-hardening.sh` schliesst den
+Ein Standard-`slapd` gibt Verzeichnisdaten anonym heraus. `sudo bash ldap/apply-acl-hardening.sh` schließt den
 anonymen Zugriff; angemeldete Mitglieder lesen weiter alles (Gemeindeliste, Familienbaum), Schreibrechte bleiben
-unveraendert. Details: `docs/ldap-security.md`.
+unverändert. Details: `docs/ldap-security.md`.
 
 ### Einstellungen
 
-Alle Einstellungen sind im Admin-Bereich unter **Anwendungseinstellungen** aenderbar — kein Programmieren noetig:
+Alle Einstellungen sind im Admin-Bereich unter **Anwendungseinstellungen** änderbar — kein Programmieren nötig:
 
 | Einstellung | Beschreibung |
 |-------------|-------------|
-| Gemeindename | Wird ueberall angezeigt (Titel, Footer, E-Mails) |
-| Anschrift | Fuer Impressum und Datenschutzerklaerung |
-| Kontakt-E-Mail | Antwort-Adresse fuer Gemeinde-Mails |
+| Gemeindename | Wird überall angezeigt (Titel, Footer, E-Mails) |
+| Anschrift | Für Impressum und Datenschutzerklärung |
+| Kontakt-E-Mail | Antwort-Adresse für Gemeinde-Mails |
 | Ansprechperson | Verantwortlicher im Sinne der DSGVO |
 
 ### Tech Stack
@@ -140,7 +140,7 @@ Alle Einstellungen sind im Admin-Bereich unter **Anwendungseinstellungen** aende
 |-----|-------|
 | Anwendung | Django 4.2 / Python 3.13 |
 | Benutzerverwaltung | OpenLDAP |
-| Oberflaeche | Bootstrap 5 |
+| Oberfläche | Bootstrap 5 |
 | E-Mail-Editor | TinyMCE 6 |
 | PDF-Export | ReportLab |
 | Deployment | Gunicorn + nginx + systemd |
@@ -170,12 +170,12 @@ Dieselben Inhalte stehen im [Wiki](https://github.com/Beerlesklopfer/ChurchAdmin
 
 | Dokument | Beschreibung |
 |----------|-------------|
-| [Architektur](docs/architecture.md) | Gesamtuebersicht: ChurchAdmin + LDAP + Postfix + Nextcloud |
+| [Architektur](docs/architecture.md) | Gesamtübersicht: ChurchAdmin + LDAP + Postfix + Nextcloud |
 | [Postfix](docs/postfix.md) | E-Mail-Konfiguration mit LDAP-Anbindung |
 | [Nextcloud](docs/nextcloud.md) | Nextcloud LDAP-Integration |
-| [Konfiguration](docs/configuration.md) | .env, AppSettings, LDAP — alles fuer eine neue Gemeinde |
+| [Konfiguration](docs/configuration.md) | .env, AppSettings, LDAP — alles für eine neue Gemeinde |
 | [LDAP-Schemas](docs/ldap-schemas.md) | Alle Schemas mit Installationsanleitung |
-| [Troubleshooting](tests/TROUBLESHOOTING.md) | Fehlerbehebung und nuetzliche Befehle |
+| [Troubleshooting](tests/TROUBLESHOOTING.md) | Fehlerbehebung und nützliche Befehle |
 
 ## Demo ausprobieren
 
@@ -209,10 +209,10 @@ Aus der Demo, angemeldet als Pastorin (Mitgliederbereich: als Mitglied).
 
 Copyright (C) 2026 Jörg Bernau
 
-[AGPL-3.0](LICENSE.md) — Der Quellcode ist frei verfuegbar. Wenn Sie ChurchAdmin weiterentwickeln und oeffentlich betreiben, muessen die Aenderungen ebenfalls veroeffentlicht werden.
+[AGPL-3.0](LICENSE.md) — Der Quellcode ist frei verfügbar. Wenn Sie ChurchAdmin weiterentwickeln und öffentlich betreiben, müssen die Änderungen ebenfalls veröffentlicht werden.
 
 ## Autor
 
 Jörg Bernau — [Joerg@Bernau.family](mailto:Joerg@Bernau.family)
 
-Entwickelt mit Unterstuetzung von [Claude Code](https://claude.ai/claude-code) (Anthropic).
+Entwickelt mit Unterstützung von [Claude Code](https://claude.ai/claude-code) (Anthropic).
